@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-clash: "Clash Display", "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-slip: "Cabinet Grotesk", "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg-primary-light: #F5F1E8;
+  --bg-primary-dark: #000000;
+  --bg-secondary-light: #ebe6db;
+  --bg-secondary-dark: #0d0d0f;
+  --bg-elevated-light: #fdfbf7;
+  --bg-elevated-dark: #0f0f12;
+
+  --text-primary-light: #0b0b0c;
+  --text-primary-dark: #f4f4f2;
+  --text-secondary-light: #44464b;
+  --text-secondary-dark: #b4b6be;
+  --text-muted-light: #686a70;
+  --text-muted-dark: #8e9099;
+
+  --border-subtle-light: rgba(11, 11, 12, 0.1);
+  --border-subtle-dark: rgba(244, 244, 242, 0.11);
+  --border-strong-light: rgba(11, 11, 12, 0.25);
+  --border-strong-dark: rgba(244, 244, 242, 0.26);
+
+  --accent-light: #ea580c;
+  --accent-dark: #f97316;
+  --accent-soft-light: rgba(234, 88, 12, 0.09);
+  --accent-soft-dark: rgba(249, 115, 22, 0.14);
+
+  --inverse-bg-light: #0b0b0c;
+  --inverse-bg-dark: #f4f4f2;
+  --inverse-text-light: #fcfcfb;
+  --inverse-text-dark: #09090b;
+
+  --danger-light: #b42318;
+  --danger-dark: #f97066;
+  --danger-soft-light: rgba(180, 35, 24, 0.06);
+  --danger-soft-dark: rgba(249, 112, 102, 0.1);
+
+  /* Fallback tokens (light default) */
+  --bg-primary: var(--bg-primary-light);
+  --bg-secondary: var(--bg-secondary-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --accent: var(--accent-light);
+  --accent-soft: var(--accent-soft-light);
+  --inverse-bg: var(--inverse-bg-light);
+  --inverse-text: var(--inverse-text-light);
+  --danger: var(--danger-light);
+  --danger-soft: var(--danger-soft-light);
+
+  --scrollbar-track: #eeeeea;
+  --scrollbar-thumb: #6b6c72;
+
+  @media (prefers-color-scheme: dark) {
+    --bg-primary: var(--bg-primary-dark);
+    --bg-secondary: var(--bg-secondary-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent: var(--accent-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --inverse-bg: var(--inverse-bg-dark);
+    --inverse-text: var(--inverse-text-dark);
+    --danger: var(--danger-dark);
+    --danger-soft: var(--danger-soft-dark);
+    --scrollbar-track: #141418;
+    --scrollbar-thumb: #7b7d85;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-primary: light-dark(var(--bg-primary-light), var(--bg-primary-dark));
+    --bg-secondary: light-dark(var(--bg-secondary-light), var(--bg-secondary-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --inverse-bg: light-dark(var(--inverse-bg-light), var(--inverse-bg-dark));
+    --inverse-text: light-dark(var(--inverse-text-light), var(--inverse-text-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+    --scrollbar-track: light-dark(#eeeeea, #141418);
+    --scrollbar-thumb: light-dark(#6b6c72, #7b7d85);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  accent-color: var(--accent);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility per modern accessibility patterns */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> modal scroll containment & top-layer styling */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  max-width: min(92vw, 920px);
+  max-height: 90dvh;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(9, 9, 11, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+/* Form validation: reveal invalid state only when React errors are active */
+.portfolio-field :is(input, textarea).user-invalid-fallback {
+  border-color: var(--danger);
+  background-color: var(--danger-soft);
+}
+
+.portfolio-field :is(input, textarea):is(:user-valid, .user-valid-fallback) {
+  border-color: var(--accent);
+}
+
+/* View Transitions circular theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.venom-transition::view-transition-new(root) {
+  clip-path: var(--venom-clip, circle(0px at 90% 25%));
+}
+
+/* Subtle float animation gated strictly behind no-preference */
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-gentle-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gentle-float 6.5s ease-in-out infinite;
+  }
+}
+
+/* Blinking typewriter cursor */
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cursor-blink 1.05s step-end infinite;
+  }
+}
+
+/* Glove cursor across fine-pointer desktop devices */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-glove-cursor,
+  body.has-glove-cursor *,
+  body.has-glove-cursor *::before,
+  body.has-glove-cursor *::after {
+    cursor: none !important;
+  }
+}
+
+@keyframes field-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-field-shake {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: field-shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+}
