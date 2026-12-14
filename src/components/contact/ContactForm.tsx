@@ -265,11 +265,14 @@ export function ContactForm({ scheduledSlot, onClearSchedule }: ContactFormProps
           },
           body: JSON.stringify({
             access_key: web3formsKey,
+            website: 'SD. Irfan Portfolio',
             subject: scheduledSlot
-              ? `Portfolio Schedule (${scheduledSlot.dateLabel} · ${scheduledSlot.time}) — ${values.name.trim()}`
-              : `Portfolio Message from ${values.name.trim()}`,
+              ? `SD. Irfan Portfolio — Schedule (${scheduledSlot.dateLabel} · ${scheduledSlot.time}) — ${values.name.trim()}`
+              : `SD. Irfan Portfolio — Message from ${values.name.trim()}`,
             from_name: values.name.trim(),
+            name: values.name.trim(),
             email: values.email.trim(),
+            replyto: values.email.trim(),
             scheduled_date: scheduledSlot ? scheduledSlot.dateLabel : 'Not specified',
             scheduled_time: scheduledSlot ? scheduledSlot.time : 'Not specified',
             message: values.message.trim(),
