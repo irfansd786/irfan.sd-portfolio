@@ -94,9 +94,7 @@ export const PERSONAL_INFO = {
      * - Or EmailJS: VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY
      */
     endpoint: import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined,
-    web3formsKey:
-      (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ||
-      '89305c96-0e1c-40cf-b5aa-6b1f5f1c2a45',
+    web3formsKey: '89305c96-0e1c-40cf-b5aa-6b1f5f1c2a45',
     emailJsServiceId: import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined,
     emailJsTemplateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined,
     emailJsPublicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined,

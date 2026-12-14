@@ -233,82 +233,7 @@ export function ContactForm({ scheduledSlot, onClearSchedule }: ContactFormProps
     const timeoutId = window.setTimeout(() => controller.abort(), 15000);
 
     try {
-      if (endpoint) {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          signal: controller.signal,
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            to: TARGET_EMAIL,
-            name: values.name.trim(),
-            email: values.email.trim(),
-            scheduled_date: scheduledSlot ? scheduledSlot.dateLabel : 'Not specified',
-            scheduled_time: scheduledSlot ? scheduledSlot.time : 'Not specified',
-            schedule: scheduleSummary,
-            message: values.message.trim(),
-          }),
-        });
-
-        if (!res.ok) {
-          throw new Error(`Request failed with status ${res.status}`);
-        }
-      } else if (web3formsKey) {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          signal: controller.signal,
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            access_key: web3formsKey,
-            website: 'SD. Irfan Portfolio',
-            subject: scheduledSlot
-              ? `SD. Irfan Portfolio — Schedule (${scheduledSlot.dateLabel} · ${scheduledSlot.time}) — ${values.name.trim()}`
-              : `SD. Irfan Portfolio — Message from ${values.name.trim()}`,
-            from_name: values.name.trim(),
-            name: values.name.trim(),
-            email: values.email.trim(),
-            replyto: values.email.trim(),
-            scheduled_date: scheduledSlot ? scheduledSlot.dateLabel : 'Not specified',
-            scheduled_time: scheduledSlot ? scheduledSlot.time : 'Not specified',
-            message: values.message.trim(),
-          }),
-        });
-
-        const payload = (await res.json().catch(() => null)) as
-          | { success?: boolean; message?: string }
-          | null;
-        if (!res.ok || !payload?.success) {
-          throw new Error(payload?.message || `Web3Forms failed with status ${res.status}`);
-        }
-      } else if (emailJsServiceId && emailJsTemplateId && emailJsPublicKey) {
-        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-          method: 'POST',
-          signal: controller.signal,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service_id: emailJsServiceId,
-            template_id: emailJsTemplateId,
-            user_id: emailJsPublicKey,
-            template_params: {
-              to_email: TARGET_EMAIL,
-              from_name: values.name.trim(),
-              from_email: values.email.trim(),
-              scheduled_date: scheduledSlot ? scheduledSlot.dateLabel : 'Not specified',
-              scheduled_time: scheduledSlot ? scheduledSlot.time : 'Not specified',
-              message: messageWithSchedule,
-            },
-          }),
-        });
-
-        if (!res.ok) {
-          throw new Error(`EmailJS failed with status ${res.status}`);
-        }
-      } else {
+      const sendViaFormSubmit = async () => {
         const formData = new FormData();
         formData.append('Website', 'SD. Irfan Portfolio');
         formData.append('Name', values.name.trim());
@@ -342,6 +267,85 @@ export function ContactForm({ scheduledSlot, onClearSchedule }: ContactFormProps
         if (!res.ok || payload?.success === false || payload?.success === 'false') {
           throw new Error(payload?.message || `Delivery failed with status ${res.status}`);
         }
+      };
+
+      if (endpoint) {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            to: TARGET_EMAIL,
+            name: values.name.trim(),
+            email: values.email.trim(),
+            scheduled_date: scheduledSlot ? scheduledSlot.dateLabel : 'Not specified',
+            scheduled_time: scheduledSlot ? scheduledSlot.time : 'Not specified',
+            schedule: scheduleSummary,
+            message: values.message.trim(),
+          }),
+        });
+
+        if (!res.ok) {
+          throw new Error(`Request failed with status ${res.status}`);
+        }
+      } else if (web3formsKey) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3formsKey.trim(),
+            website: 'SD. Irfan Portfolio',
+            subject: scheduledSlot
+              ? `SD. Irfan Portfolio — Schedule (${scheduledSlot.dateLabel} · ${scheduledSlot.time}) — ${values.name.trim()}`
+              : `SD. Irfan Portfolio — Message from ${values.name.trim()}`,
+            from_name: values.name.trim(),
+            name: values.name.trim(),
+            email: values.email.trim(),
+            replyto: values.email.trim(),
+            scheduled_date: scheduledSlot ? scheduledSlot.dateLabel : 'Not specified',
+            scheduled_time: scheduledSlot ? scheduledSlot.time : 'Not specified',
+            message: values.message.trim(),
+          }),
+        });
+
+        const payload = (await res.json().catch(() => null)) as
+          | { success?: boolean; message?: string }
+          | null;
+        if (!res.ok || !payload?.success) {
+          await sendViaFormSubmit();
+        }
+      } else if (emailJsServiceId && emailJsTemplateId && emailJsPublicKey) {
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: emailJsServiceId,
+            template_id: emailJsTemplateId,
+            user_id: emailJsPublicKey,
+            template_params: {
+              to_email: TARGET_EMAIL,
+              from_name: values.name.trim(),
+              from_email: values.email.trim(),
+              scheduled_date: scheduledSlot ? scheduledSlot.dateLabel : 'Not specified',
+              scheduled_time: scheduledSlot ? scheduledSlot.time : 'Not specified',
+              message: messageWithSchedule,
+            },
+          }),
+        });
+
+        if (!res.ok) {
+          throw new Error(`EmailJS failed with status ${res.status}`);
+        }
+      } else {
+        await sendViaFormSubmit();
       }
 
       setSubmitState('success');
